@@ -1,60 +1,69 @@
-// Zed settings
-//
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "icon_theme": "Material Icon Theme",
-  "assistant": {
-    "default_model": {
-      "provider": "zed.dev",
-      "model": "claude-3-7-sonnet-thinking-latest"
-    },
-    "version": "2"
+  "edit_predictions": {
+    "provider": "zed",
   },
-  "base_keymap": "VSCode",
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Warm Charmed Icons",
+    "dark": "Warm Charmed Icons",
+  },
+  "base_keymap": "Cursor",
   "vim_mode": true,
   "theme": {
     "mode": "system",
-    "light": "Catppuccin Frappé",
-    "dark": "Catppuccin Macchiato"
+    "light": "Ayu Light",
+    "dark": "Aura Dark",
   },
   "cursor_blink": false,
-  "cursor_shape": "block",
-  "buffer_font_family": "Maple Mono",
-  "ui_font_family": "Maple Mono NF",
-  "ui_font_size": 14,
-  "buffer_font_size": 14,
-  "features": {
-    "edit_prediction_provider": "zed"
-  },
-  "show_whitespaces": "selection",
+  "buffer_font_family": "CaskaydiaMono Nerd Font",
+  "buffer_font_weight": 300,
+  "ui_font_family": "CaskaydiaMono Nerd Font",
+  "ui_font_weight": 300,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "show_whitespaces": "all",
   "terminal": {
-    "alternate_scroll": "off",
-    "blinking": "off",
+    "shell": "system",
     "copy_on_select": true,
-    "font_family": "Maple Mono NF",
+    "font_family": "CaskaydiaMono Nerd Font Mono",
     "font_features": {
-      "liga": true
+      "liga": true,
     },
-    "font_size": 14,
+    "font_size": 16.0,
     "option_as_meta": true,
-    "toolbar": {
-      "title": true
-    },
     "working_directory": "current_project_directory",
-    "env": {
-      "EDITOR": "zed --wait"
-    }
   },
   "vim": {
     "use_system_clipboard": "always",
-    "use_multiline_find": true,
-    "use_smartcase_find": true
+    "use_smartcase_find": true,
   },
-  "relative_line_numbers": true,
-  "vertical_scroll_margin": 10
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 100,
+  "project_panel": {
+    "default_width": 400,
+    "hide_root": true,
+    "auto_fold_dirs": false,
+    "starts_open": false,
+    "git_status": false,
+    "sticky_scroll": false,
+    "scrollbar": {
+      "show": "never",
+    },
+  },
+  "outline_panel": {
+    "default_width": 300,
+  },
+  "file_finder": {
+    "modal_max_width": "large",
+  },
+  "gutter": {
+    "min_line_number_digits": 0,
+    "folds": false,
+    "runnables": false,
+  },
+  "agent_buffer_font_size": 16,
+  "buffer_line_height": "comfortable",
 }

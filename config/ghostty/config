@@ -1,14 +1,14 @@
-font-family = Maple Mono
+font-family = CaskaydiaMono Nerd Font
 
 font-synthetic-style = true
 
 font-size = 14
 
-theme = rose-pine
+theme = Catppuccin Mocha
 window-theme = dark
 window-inherit-working-directory = false
-window-padding-x = 4
-window-padding-y = 4
+window-padding-x = 10
+window-padding-y = 10
 working-directory = home
 
 mouse-hide-while-typing = true
@@ -24,18 +24,18 @@ copy-on-select = true
 
 keybind = global:cmd+/=toggle_quick_terminal
 
-keybind = super+shift+v=new_split:right
-keybind = super+shift+s=new_split:down
+keybind = alt+v=new_split:right
+keybind = alt+s=new_split:down
 
-keybind = super+shift+h=goto_split:left
-keybind = super+shift+l=goto_split:right
-keybind = super+shift+j=goto_split:bottom
-keybind = super+shift+k=goto_split:top
-keybind = super+shift+z=toggle_split_zoom
+keybind = alt+h=goto_split:left
+keybind = alt+l=goto_split:right
+keybind = alt+j=goto_split:bottom
+keybind = alt+k=goto_split:top
+keybind = alt+ctrl+z=toggle_split_zoom
 
-keybind = super+shift+e=equalize_splits
+keybind = alt+ctrl+e=equalize_splits
 
-keybind = super+ctrl+j=resize_split:down,30
-keybind = super+ctrl+k=resize_split:up,30
-keybind = super+ctrl+h=resize_split:left,30
-keybind = super+ctrl+l=resize_split:right,30
+keybind = alt+ctrl+j=resize_split:down,30
+keybind = alt+ctrl+k=resize_split:up,30
+keybind = alt+ctrl+h=resize_split:left,30
+keybind = alt+ctrl+l=resize_split:right,30
