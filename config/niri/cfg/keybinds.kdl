@@ -1,0 +1,105 @@
+binds {
+
+    // ────────────── Keybindings ──────────────
+    // https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+
+    // ─── noctalia-shell keybinds ───
+    // https://docs.noctalia.dev/getting-started/keybinds/
+
+    Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
+
+    // ─── Applications ───
+    Mod+Return                          hotkey-overlay-title="Open Terminal: Alacritty" { spawn "alacritty"; }
+    ALT+Space                     hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+B                               hotkey-overlay-title="Open Browser: vivaldi" { spawn "vivaldi-stable"; }
+    Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"; }
+    Mod+Shift+Q                        hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
+
+    // Please choose your own file manager.
+    Mod+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+
+    // ─── Media Controls ───
+    XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume increase"; }
+    XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume decrease"; }
+    XF86AudioMute                       allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"; }
+    XF86AudioMicMute                    allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call volume muteInput"; }
+    XF86AudioNext                       allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media next"; }
+    XF86AudioPrev                       allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media previous"; }
+    XF86AudioPlay                       allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
+    XF86AudioPause                      allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call media playPause"; }
+
+    // ─── Brightness Controls ───
+    XF86MonBrightnessUp                 allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness increase"; }
+    XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "qs -c noctalia-shell ipc call brightness decrease"; }
+
+    // ─── Window Movement and Focus ───
+    Mod+Q                               { close-window; }
+
+    Mod+H                               { focus-column-left; }
+    Mod+L                               { focus-column-right; }
+    Mod+K                               { focus-window-up; }
+    Mod+J                               { focus-window-down; }
+
+    Mod+Shift+H                          { move-column-left; }
+    Mod+Shift+L                          { move-column-right; }
+    Mod+Shift+K                          { move-window-up; }
+    Mod+Shift+J                          { move-window-down; }
+
+    Mod+Y                      { focus-monitor-left; }
+    Mod+O                     { focus-monitor-right; }
+    Mod+I                        { focus-monitor-up; }
+    Mod+U                      { focus-monitor-down; }
+
+    Mod+Shift+Y                 { move-column-to-monitor-left; }
+    Mod+Shift+O                { move-column-to-monitor-right; }
+    Mod+Shift+I                   { move-column-to-monitor-up; }
+    Mod+Shift+U                 { move-column-to-monitor-down; }
+
+    // ─── Workspace Switching ───
+    Mod+1                               { focus-workspace "Browser"; }
+    Mod+2                               { focus-workspace "IDE/Term"; }
+    Mod+3                               { focus-workspace "DB/Postman"; }
+    Mod+4                               { focus-workspace "Mail"; }
+    Mod+5                               { focus-workspace "Pass"; }
+
+    Mod+Shift+1                          { move-column-to-workspace "Browser"; }
+    Mod+Shift+2                          { move-column-to-workspace "IDE/Term"; }
+    Mod+Shift+3                          { move-column-to-workspace "DB/Postman"; }
+    Mod+Shift+4                          { move-column-to-workspace "Mail"; }
+    Mod+Shift+5                          { move-column-to-workspace "Pass"; }
+
+    Mod+TAB                             { focus-workspace-previous; }
+
+    // ─── Layout Controls ───
+    Mod+Shift+Z                          { maximize-column; }
+    Mod+Shift+X                          { toggle-window-floating; }
+    Mod+Shift+C                          { center-column; }
+    Mod+Shift+V                          { toggle-column-tabbed-display; }
+    Mod+Minus                           { set-column-width "-10%"; }
+    Mod+Equal                           { set-column-width "+10%"; }
+    Mod+Shift+Minus                     { set-window-height "-10%"; }
+    Mod+Shift+Equal                     { set-window-height "+10%"; }
+
+    // ─── Modes ───
+
+    Mod+BracketLeft  hotkey-overlay-title="Move focused window in and out of column to the left" { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="Move focused window in and out of column to the right" { consume-or-expel-window-right; }
+    Mod+Comma        hotkey-overlay-title="Move right window under focused column" { consume-window-into-column; }
+    Mod+Period       hotkey-overlay-title="Remove bottom window from focused column" { expel-window-from-column; }
+
+    Mod+R       hotkey-overlay-title="Cycle preset widths" { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="Cycle preset heights" { switch-preset-window-height; }
+    Mod+Ctrl+R  hotkey-overlay-title="Reset window height" { reset-window-height; }
+
+    // ─── Screenshots ───
+    Mod+Shift+S                        { screenshot; }
+
+    // ─── Emergency Escape Key ───
+    // Use this when a fullscreen app blocks your keybinds.
+    // It disables any active keyboard shortcut inhibitor, restoring control.
+    Mod+ESCAPE                          allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // ─── Exit / Power ───
+    CTRL+ALT+Delete                     { quit; } // Also quits Niri
+    Mod+W                               repeat=false { toggle-overview; }
+}

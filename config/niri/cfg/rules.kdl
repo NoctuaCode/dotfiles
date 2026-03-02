@@ -1,0 +1,57 @@
+    workspace "Browser" {
+      open-on-output "DP-2"
+    }
+    workspace "IDE/Term" {
+      open-on-output "DP-2"
+    }
+    workspace "DB/Postman" {
+      open-on-output "DP-2"
+    }
+    workspace "Pass" {
+      open-on-output "eDP-1"
+    }
+    workspace "Mail" {
+      open-on-output "DP-2"
+    }
+
+    window-rule {
+        geometry-corner-radius 10 // Set every window radius to 20
+        clip-to-geometry true
+    }
+
+    layer-rule {
+        match namespace="^noctalia-wallpaper*"
+        place-within-backdrop true
+    }
+
+    window-rule {
+      match app-id="vivaldi-stable"
+      open-on-workspace "Browser"
+    }
+
+    window-rule {
+      match app-id="Mattermost"
+      open-on-workspace "Browser"
+    }
+    
+    window-rule {
+      match app-id="Alacritty"
+      open-on-workspace "IDE/Term"
+    }
+
+    window-rule {
+      match app-id="dev.zed.Zed"
+      open-on-workspace "IDE/Term"
+    }
+
+    window-rule {
+      match app-id="1password"
+      open-on-workspace "Pass"
+      open-maximized true
+    }
+
+    window-rule {
+      match app-id="org.mozilla.Thunderbird"
+      open-on-workspace "Mail"
+      open-maximized true
+    }

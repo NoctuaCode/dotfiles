@@ -23,7 +23,8 @@
 
       // Go to file
       "g f": "editor::OpenExcerpts",
-      "ctrl-/": "terminal_panel::ToggleFocus",
+      "alt-/": "terminal_panel::ToggleFocus",
+      "alt-l": "workspace::ToggleRightDock",
     },
   },
   {
@@ -148,15 +149,16 @@
     "context": "Workspace",
     "bindings": {
       // Map VSCode like keybindings
-      "ctrl-/": "terminal_panel::ToggleFocus",
-      "ctrl-e": "project_panel::ToggleFocus",
-      "ctrl-l": "agent::OpenClaudeCodeOnboardingModal",
+      "alt-/": "terminal_panel::ToggleFocus",
+      "alt-e": "project_panel::ToggleFocus",
+      "alt-l": "workspace::ToggleRightDock",
+      "alt-f": "file_finder::Toggle",
     },
   },
   {
     "context": "Agent",
     "bindings": {
-      "ctrl-l": "workspace::ToggleRightDock",
+      "alt-l": "workspace::ToggleRightDock",
     },
   },
 ]
