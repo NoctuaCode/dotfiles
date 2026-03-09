@@ -1,0 +1,63 @@
+workspace "Browser" {
+}
+workspace "IDE/Term" {
+}
+workspace "DB/Postman" {
+}
+workspace "Mail" {
+}
+workspace "Pass" {
+}
+workspace "Games" {
+}
+
+gestures {
+  hot-corners {
+    off
+  }
+}
+
+window-rule {
+    geometry-corner-radius 5 // Set every window radius to 20
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace="^noctalia-wallpaper*"
+    place-within-backdrop true
+}
+
+window-rule {
+  match app-id="google-chrome-unstable"
+  open-on-workspace "Browser"
+}
+
+window-rule {
+  match app-id="kitty"
+  open-on-workspace "IDE/Term"
+}
+
+window-rule {
+  match app-id="Alacritty"
+  open-on-workspace "IDE/Term"
+}
+
+window-rule {
+  match app-id="dev.zed.Zed"
+  open-on-workspace "IDE/Term"
+}
+
+window-rule {
+  match app-id="1password"
+  open-on-workspace "Pass"
+  open-maximized true
+}
+
+window-rule {
+  match app-id="org.mozilla.Thunderbird"
+  open-on-workspace "Mail"
+}
+
+window-rule {
+
+}

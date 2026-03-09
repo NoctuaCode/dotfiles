@@ -1,0 +1,38 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "agent": {
+    "notify_when_agent_waiting": "all_screens",
+    "favorite_models": [
+      {
+        "provider": "anthropic",
+        "model": "sonnet-4.6",
+        "effort": "default",
+      },
+    ],
+    "single_file_review": true,
+    "model_parameters": [],
+  },
+  "agent_buffer_font_size": 13.0,
+  "agent_ui_font_size": 17.0,
+  "icon_theme": "Catppuccin Latte",
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "vim_mode": true,
+  "base_keymap": "JetBrains",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "Rosé Pine Dawn",
+    "dark": "One Dark",
+  },
+  "relative_line_numbers": "enabled",
+}

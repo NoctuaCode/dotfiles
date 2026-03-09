@@ -1,0 +1,11 @@
+[tools]
+go = "latest"
+node = ["lts", "22"]
+usage = "latest"
+rust = "latest"
+carapace = "latest"
+uv = "latest"
+bun = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]
