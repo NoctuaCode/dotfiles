@@ -60,6 +60,21 @@ SECRET_PATTERNS = (
         rb"\s*[:=]\s*[\"']?([A-Za-z0-9_./+=-]{16,})"
     ),
 )
+STRUCTURED_CONFIG_SUFFIXES = {".conf", ".ini", ".json", ".jsonc", ".toml", ".yaml", ".yml"}
+STRUCTURED_SECRET_PATTERNS = (
+    re.compile(
+        rb"""(?im)["']?[A-Z0-9_.-]*(?:API[_-]?KEY|TOKEN|SECRET|PASSWORD|AUTHORIZATION|CREDENTIALS?)"""
+        rb"""["']?\s*[:=]\s*["']([^"'\r\n]{8,})["']"""
+    ),
+    re.compile(
+        rb"""(?i)\b(?:authorization|proxy-authorization)\b["']?\s*[:=]\s*["']"""
+        rb"""((?:bearer|basic)\s+[^"'\r\n]{8,})"""
+    ),
+    re.compile(
+        rb"""(?i)--(?:api[_-]?key|token|secret|password)["'\s,:=]{1,8}["']?"""
+        rb"""([A-Za-z0-9._~+/-]{8,})"""
+    ),
+)
 
 
 class DotfilesError(RuntimeError):
@@ -210,10 +225,25 @@ def scan_tree(root: Path) -> list[str]:
         if path.is_symlink():
             continue
         data = path.read_bytes()
-        for pattern in SECRET_PATTERNS:
-            if pattern.search(data):
-                findings.append(f"possible embedded secret: {relative}")
-                break
+        matched = any(pattern.search(data) for pattern in SECRET_PATTERNS)
+        if not matched and path.suffix.lower() in STRUCTURED_CONFIG_SUFFIXES:
+            for pattern in STRUCTURED_SECRET_PATTERNS:
+                for candidate in pattern.finditer(data):
+                    value = candidate.group(1).strip()
+                    if (
+                        b"${" in value
+                        or b"{{" in value
+                        or value.startswith(b"$")
+                        or value.startswith(b"<")
+                        or value.upper() in {b"REDACTED", b"[REDACTED]"}
+                    ):
+                        continue
+                    matched = True
+                    break
+                if matched:
+                    break
+        if matched:
+            findings.append(f"possible embedded secret: {relative}")
     return findings
 
 def scan_repository() -> list[str]:
