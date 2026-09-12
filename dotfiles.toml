@@ -1,0 +1,97 @@
+version = 1
+home_placeholder = "{{HOME}}"
+
+# Only human-authored or user-selected configuration belongs here. Application
+# databases, credentials, histories, caches, package payloads, and generated
+# launchers are intentionally absent.
+paths = [
+  ".bash_profile",
+  ".bashrc",
+  ".profile",
+  ".zshenv",
+  ".zshrc",
+  ".inputrc",
+  ".XCompose",
+
+  ".config/hypr/autostart.lua",
+  ".config/hypr/bindings.lua",
+  ".config/hypr/hyprland.lua",
+  ".config/hypr/input.lua",
+  ".config/hypr/looknfeel.lua",
+  ".config/hypr/monitors.lua",
+  ".config/omarchy/bar/modules/system-metrics.qml",
+  ".config/omarchy/bar/scripts/system-metrics",
+  ".config/omarchy/branding",
+  ".config/omarchy/defaults/agent",
+  ".config/omarchy/hooks",
+  ".config/omarchy/plugins",
+  ".config/omarchy/shell.json",
+  ".config/omarchy/themed",
+  ".config/uwsm/env-hyprland",
+  ".config/systemd/user/voxtype.service",
+
+  ".config/alacritty/alacritty.toml",
+  ".config/foot/foot.ini",
+  ".config/ghostty/config",
+  ".config/kitty/kitty.conf",
+  ".config/nushell/config.nu",
+  ".config/starship.toml",
+
+  ".config/bottom/bottom.toml",
+  ".config/btop/btop.conf",
+  ".config/chromium-flags.conf",
+  ".config/doom",
+  ".config/fcitx5",
+  ".config/fontconfig",
+  ".config/git/config",
+  ".config/herdr/config.toml",
+  ".config/mimeapps.list",
+  ".config/mise/config.toml",
+  ".config/nvim",
+  ".config/opencode",
+  ".config/rog/rog-control-center.cfg",
+  ".config/superfile/config.toml",
+  ".config/superfile/hotkeys.toml",
+  ".config/user-dirs.dirs",
+  ".config/voxtype/config.toml",
+  ".config/wireplumber",
+  ".config/xdg-terminals.list",
+  ".config/zed",
+  ".config/autostart/1password.desktop",
+
+  ".claude/hooks",
+  ".claude/remote-settings.json",
+  ".claude/settings.json",
+  ".claude/themes",
+  ".codex/computer-use/config.json",
+  ".codex/herdr-agent-state.sh",
+  ".codex/hooks.json",
+  ".codex/rules",
+  ".omp/agent/config.yml",
+  ".pi/agent/extensions",
+  ".pi/agent/settings.json",
+  ".pi/agent/themes",
+]
+
+# These become part of later snapshots if the user creates them.
+optional_paths = [
+  ".config/omarchy/backgrounds",
+  ".config/omarchy/themes",
+]
+
+exclude = [
+  "**/*.bak",
+  "**/*.bak.*",
+  "**/*.bck",
+  "**/*.bck.*",
+  "**/*.failed-*",
+  "**/*.sample",
+  "**/*.log",
+  "**/.DS_Store",
+  "**/.git/**",
+  "**/cached_layouts",
+  "**/node_modules/**",
+]
+
+[activation]
+systemd_user_services = ["voxtype.service"]

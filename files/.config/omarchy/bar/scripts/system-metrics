@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+set -u
+
+read_cpu() {
+  local label user nice system idle iowait irq softirq steal guest guest_nice
+  read -r label user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
+  CPU_IDLE=$((idle + iowait))
+  CPU_TOTAL=$((user + nice + system + idle + iowait + irq + softirq + steal))
+}
+
+read_cpu
+first_idle=$CPU_IDLE
+first_total=$CPU_TOTAL
+sleep 0.2
+read_cpu
+
+delta_idle=$((CPU_IDLE - first_idle))
+delta_total=$((CPU_TOTAL - first_total))
+if (( delta_total > 0 )); then
+  cpu_usage=$(((100 * (delta_total - delta_idle) + delta_total / 2) / delta_total))
+else
+  cpu_usage=0
+fi
+
+mem_total=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
+mem_available=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
+if [[ -n "$mem_total" && "$mem_total" -gt 0 ]]; then
+  ram_usage=$(((100 * (mem_total - mem_available) + mem_total / 2) / mem_total))
+else
+  ram_usage=0
+fi
+
+cpu_temp="--"
+for hwmon in /sys/class/hwmon/hwmon*; do
+  [[ -r "$hwmon/name" ]] || continue
+  if [[ "$(<"$hwmon/name")" == "k10temp" && -r "$hwmon/temp1_input" ]]; then
+    raw_temp=$(<"$hwmon/temp1_input")
+    cpu_temp=$(((raw_temp + 500) / 1000))
+    break
+  fi
+done
+
+text="CPU ${cpu_usage}%/${cpu_temp}°C  RAM ${ram_usage}%"
+tooltip="CPU usage: ${cpu_usage}% | RAM usage: ${ram_usage}% | CPU temperature: ${cpu_temp}°C"
+printf '{"text":"%s","tooltip":"%s"}\n' "$text" "$tooltip"

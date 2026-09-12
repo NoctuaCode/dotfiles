@@ -1,0 +1,172 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-w": "pane::CloseActiveItem",
+      "alt-f": "file_finder::Toggle",
+      "alt-e": "project_panel::Toggle",
+      "alt-i": "agent::Toggle",
+      "alt-/": "workspace::ToggleBottomDock",
+      "alt-p": "projects::OpenRecent",
+      "alt-o": "workspace::Open",
+      "alt-g": "git_panel::Toggle",
+      "alt-1": ["pane::ActivateItem", 0],
+      "alt-2": ["pane::ActivateItem", 1],
+      "alt-3": ["pane::ActivateItem", 2],
+      "alt-4": ["pane::ActivateItem", 3],
+      "alt-5": ["pane::ActivateItem", 4],
+      "alt-6": ["pane::ActivateItem", 5],
+      "alt-7": ["pane::ActivateItem", 6],
+      "alt-8": ["pane::ActivateItem", 7],
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "ctrl-c": "vim::NormalBefore",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "shift-j": "editor::MoveLineDown",
+      "shift-k": "editor::MoveLineUp",
+      "alt-i": "agent::AddSelectionToThread",
+    },
+  },
+  {
+    "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+    "bindings": {
+      "space 1": ["pane::ActivateItem", 0],
+      "space 2": ["pane::ActivateItem", 1],
+      "space 3": ["pane::ActivateItem", 2],
+      "space 4": ["pane::ActivateItem", 3],
+      "space 5": ["pane::ActivateItem", 4],
+      "space 6": ["pane::ActivateItem", 5],
+      "space 7": ["pane::ActivateItem", 6],
+      "space 8": ["pane::ActivateItem", 7],
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      "j": ["workspace::SendKeystrokes", "g j"],
+      "k": ["workspace::SendKeystrokes", "g k"],
+      "space q": "pane::CloseActiveItem",
+      "space w": "workspace::Save",
+      "space W": "workspace::SaveWithoutFormat",
+      "space s g": "pane::DeploySearch",
+      "space s G": "workspace::NewSearch",
+      "space f f": "file_finder::Toggle",
+      "space c r": "editor::Rename",
+      "space =": "editor::Format",
+      "space c a": "editor::ToggleCodeActions",
+      "space x x": "diagnostics::Deploy",
+      "shift-k": "editor::Hover",
+      "g d": "editor::GoToDefinition",
+      "space e": "workspace::ToggleLeftDock",
+      "space g b": "git::Blame",
+      "L": "pane::ActivateNextItem",
+      "H": "pane::ActivatePreviousItem",
+    },
+  },
+  {
+    "context": "Dock || Terminal || Editor",
+    "bindings": {
+      "ctrl-w": "pane::CloseActiveItem",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "q": "workspace::ToggleLeftDock",
+      "d": ["project_panel::Trash", { "skip_prompt": false }],
+      "y": "project_panel::Copy",
+      "x": "project_panel::Cut",
+      "p": "project_panel::Paste",
+      "l": "project_panel::OpenPermanent",
+      "ctrl-v": "project_panel::OpenSplitVertical",
+      "ctrl-s": "project_panel::OpenSplitHorizontal",
+    },
+  },
+  {
+    "context": "AgentPanel",
+    "bindings": {
+      "ctrl-shift-n": "agent::NewThread",
+      "ctrl-shift-y": "agent::AllowAlways",
+      "ctrl-enter": "agent::Keep",
+    },
+  },
+  {
+    "context": "AgentPanel",
+    "bindings": {
+      "ctrl-n": "agent::ToggleNewThreadMenu",
+    },
+  },
+  {
+    "context": "AgentPanel",
+    "unbind": {
+      "ctrl-alt-shift-n": "agent::ToggleNewThreadMenu",
+    },
+  },
+  {
+    "context": "AgentPanel",
+    "bindings": {
+      "ctrl-y": "agent::AllowAlways",
+    },
+  },
+  {
+    "context": "AgentPanel",
+    "unbind": {
+      "alt-shift-q": "agent::AllowAlways",
+    },
+  },
+  {
+    "context": "AcpThread > Editor && use_modifier_to_send",
+    "bindings": {
+      "ctrl-shift-enter": "agent::Chat",
+    },
+  },
+  {
+    "context": "AcpThread > Editor && use_modifier_to_send",
+    "unbind": {
+      "ctrl-enter": "agent::Chat",
+    },
+  },
+  {
+    "context": "AgentDiff",
+    "bindings": {
+      "ctrl-enter": "agent::Keep",
+    },
+  },
+  {
+    "context": "AgentDiff",
+    "unbind": {
+      "ctrl-alt-y": "agent::Keep",
+    },
+  },
+  {
+    "context": "Editor && editor_agent_diff",
+    "bindings": {
+      "ctrl-enter": "agent::Keep",
+    },
+  },
+  {
+    "context": "Editor && editor_agent_diff",
+    "unbind": {
+      "ctrl-alt-y": "agent::Keep",
+    },
+  },
+]

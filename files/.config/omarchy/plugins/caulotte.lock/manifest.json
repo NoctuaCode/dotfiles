@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "caulotte.lock",
+  "name": "FaceLock Lock Screen",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Quickshell session lock with automatic FaceLock authentication and password fallback.",
+  "kinds": [
+    "service"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.lock"
+  }
+}

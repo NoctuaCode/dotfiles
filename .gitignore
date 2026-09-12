@@ -1,0 +1,41 @@
+# Snapshot staging and local restore artifacts
+.snapshot-*/
+.files-old/
+.state-old/
+__pycache__/
+*.pyc
+
+# Credentials and private keys: defense in depth beyond the allowlist
+files/**/.env
+files/**/.env.*
+!files/**/.env.example
+files/**/auth.json
+files/**/.credentials.json
+files/**/credentials.json
+files/**/privateKey.pem
+files/**/private_key.pem
+files/**/id_rsa*
+files/**/id_ed25519*
+files/**/Cookies*
+files/**/cookies*
+files/**/known_hosts*
+
+# Runtime state, histories, databases, caches, and logs
+files/**/sessions/
+files/**/session.json
+files/**/history.jsonl
+files/**/History*
+files/**/cache/
+files/**/Cache/
+files/**/logs/
+files/**/*.log
+files/**/*.sqlite*
+files/**/*.db
+files/**/*.db-*
+files/**/*.wal
+files/**/*.shm
+files/**/*.bak
+files/**/*.bak.*
+files/**/*.bck
+files/**/*.bck.*
+files/**/node_modules/

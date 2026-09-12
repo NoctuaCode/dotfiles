@@ -1,0 +1,164 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = "catppuccin"
+
+format = """
+$os \
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$time\
+$c\
+$elixir\
+$elm\
+$golang\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+$scala\
+$conda\
+$python\
+$kubernetes\n  \
+[󱞪](fg:magenta) \
+"""
+
+[os]
+disabled = false
+format = "[$symbol ]($style)"
+style = 'bold blue'
+
+[os.symbols]
+CachyOS = ""
+Arch = ""
+Fedora = ""
+
+[directory]
+style = "italic blue"
+truncation_length = 0
+truncate_to_repo = false
+
+[directory.substitutions]
+Documents = "󰈙"
+Downloads = " "
+Music = " "
+Pictures = " "
+
+[git_branch]
+format = "[ $symbol $branch ]($style)"
+style = "bold cyan"
+symbol = ""
+
+[git_status]
+disabled = false
+style = "italic yellow"
+up_to_date = '[ ✓ ](italic green)'
+untracked = '[?\($count\)](italic white)'
+stashed = '[\$](italic cyan)'
+modified = '[!\($count\)](italic magenta)'
+renamed = '[»\($count\)](italic magenta)'
+deleted = '[✘\($count\)](italic red)'
+staged = '[++\($count\)](italic blue)'
+ahead = '[⇡\(${count}\)](italic green)'
+diverged = '⇕[\[](italic magenta)[⇡\(${ahead_count}\)](italic green)[⇣\(${behind_count}\)](italic black)[\]](italic magenta)'
+behind = '[⇣\(${count}\)](italic black)'
+
+[time]
+disabled = false
+style = "italic green"
+
+# Languages
+
+[c]
+style = "italic blue"
+disabled = false
+symbol = " "
+
+[elixir]
+style = "italic mauve"
+disabled = false
+symbol = " "
+
+[golang]
+style = "italic blue"
+disabled = false
+symbol = " "
+
+[java]
+style = "italic magenta"
+disabled = false
+symbol = " "
+
+[nodejs]
+style = "italic yellow"
+disabled = false
+symbol = "󰎙 "
+
+[rust]
+style = "italic red"
+disabled = false
+symbol = " "
+
+[python]
+style = "italic yellow"
+disabled = false
+symbol = ' '
+
+[conda]
+style = "italic yellow"
+disabled = false
+symbol = '🅒 '
+
+[kubernetes]
+style = "italic white"
+disabled = false
+symbol = ' '
+# format = '[$symbol$context( \($namespace\))]($style)(fg:black) '
+
+[docker_context]
+disabled = false
+
+# >>> CATPPUCCIN MOCHA STARSHIP PALETTE >>>
+# Mirrors the active Omarchy Catppuccin theme.
+
+[palettes.catppuccin]
+# Primary semantic colors
+blue      = "#89b4fa"
+red       = "#f38ba8"
+green     = "#a6e3a1"
+yellow    = "#f9e2af"
+cyan      = "#94e2d5"
+magenta   = "#f5c2e7"
+white     = "#cdd6f4"
+black     = "#1e1e2e"
+
+# Catppuccin accents
+rosewater = "#f5e0dc"
+flamingo  = "#f2cdcd"
+pink      = "#f5c2e7"
+mauve     = "#cba6f7"
+maroon    = "#eba0ac"
+peach     = "#fab387"
+teal      = "#94e2d5"
+sky       = "#89dceb"
+sapphire  = "#74c7ec"
+lavender  = "#b4befe"
+
+# Text shades
+text      = "#cdd6f4"
+subtext1  = "#bac2de"
+subtext0  = "#a6adc8"
+
+# Surface shades
+overlay2  = "#9399b2"
+overlay1  = "#7f849c"
+overlay0  = "#6c7086"
+surface2  = "#585b70"
+surface1  = "#45475a"
+surface0  = "#313244"
+base      = "#1e1e2e"
+mantle    = "#181825"
+crust     = "#11111b"
+# <<< CATPPUCCIN MOCHA STARSHIP PALETTE <<<

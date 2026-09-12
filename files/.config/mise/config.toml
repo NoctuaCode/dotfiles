@@ -1,0 +1,15 @@
+[tools]
+bun = "latest"
+claude = "latest"
+codex = "latest"
+gh = "latest"
+"github:can1357/oh-my-pi" = "latest"
+go = "latest"
+node = "26.7.0"
+opencode = "latest"
+pi = "latest"
+rust-analyzer = "latest"
+uv = "latest"
+
+[settings.upgrade]
+auto_prune = false

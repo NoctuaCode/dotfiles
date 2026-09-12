@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+plugin_dir="{{HOME}}/.config/omarchy/plugins/caulotte.agents"
+usage_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/agents/usage"
+
+codex_enabled=true
+for ((index = 1; index <= $#; index++)); do
+  if [[ "${!index}" == "--except" && $index -lt $# ]]; then
+    next_index=$((index + 1))
+    [[ "${!next_index}" == "codex" ]] && codex_enabled=false
+  fi
+done
+
+/usr/share/omarchy/bin/omarchy-agent-usage-update "$@" --except codex
+
+if "$codex_enabled"; then
+  mkdir -p "$usage_dir"
+  temp_file=$(mktemp "$usage_dir/.codex.XXXXXX")
+  python3 "$plugin_dir/usage-codex.py" "$@" >"$temp_file"
+  mv "$temp_file" "$usage_dir/codex.json"
+fi
