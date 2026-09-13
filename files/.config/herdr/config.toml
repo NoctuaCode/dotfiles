@@ -70,6 +70,14 @@ previous_workspace = ["prefix+shift+p", "alt+ctrl+k"]
 next_workspace = ["prefix+shift+n", "alt+ctrl+j"]
 switch_workspace = ["alt+ctrl+1..9"]
 
+# Custom commands
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+
 [ui]
 accent = "purple"
 
