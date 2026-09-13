@@ -18,3 +18,9 @@ if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)
 
 fpath+=('{{HOME}}/.local/share/zsh/site-functions')
 autoload -Uz compinit && compinit
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '{{HOME}}/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '{{HOME}}/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '{{HOME}}/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '{{HOME}}/Downloads/google-cloud-sdk/completion.zsh.inc'; fi

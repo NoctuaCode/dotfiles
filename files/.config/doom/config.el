@@ -32,7 +32,15 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-one)
+;; Omarchy's installer targets vanilla Emacs. Doom keeps its user config here,
+;; so load the package-managed integration directly instead.
+(let* ((share "/usr/share/omarchy-emacs/config/")
+       (integration (expand-file-name "omarchy.el" share)))
+  (when (file-exists-p integration)
+    ;; Required by omarchy-emacs 1.10.1; a pending upstream change adds this.
+    (add-to-list 'custom-theme-load-path (expand-file-name "themes" share))
+    (load integration nil t)
+    (setq doom-theme 'omarchy)))
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;

@@ -57,7 +57,7 @@ paths = [
   ".config/wireplumber",
   ".config/xdg-terminals.list",
   ".config/zed",
-  ".config/autostart/1password.desktop",
+  ".config/autostart/com.onepassword.OnePassword.desktop",
 
   ".claude/hooks",
   ".claude/remote-settings.json",

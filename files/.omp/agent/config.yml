@@ -32,3 +32,9 @@ theme:
   dark: titanium
   light: light
 setupVersion: 2
+browser:
+  relay: true
+codexResets:
+  autoRedeem: "yes"
+dev:
+  autoqaConsent: granted
