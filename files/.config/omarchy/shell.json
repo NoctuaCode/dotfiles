@@ -28,29 +28,20 @@
         },
         {
           "id": "omarchy.workspaces"
-        },
-        {
-          "id": "system-metrics",
-          "type": "qml",
-          "source": "{{HOME}}/.config/omarchy/bar/modules/system-metrics.qml"
         }
       ],
       "right": [
         {
           "id": "omarchy.tray",
           "pinned": [
-            "1Password_status_icon_1",
             "chrome_status_icon_1",
-            "ROG Control Center",
-            "steam"
+            "discord_status_icon_1",
+            "proton.vpn.app.gtk"
           ],
           "hidden": []
         },
         {
-          "id": "crmne.hyprmoncfg"
-        },
-        {
-          "id": "caulotte.agents"
+          "id": "omarchy.agents"
         },
         {
           "id": "omarchy.bluetooth"
@@ -71,22 +62,12 @@
       ]
     },
     "position": "top",
-    "transparent": true
+    "transparent": false
   },
   "idle": {
-    "lock": 600,
-    "screensaver": 300
+    "lock": 300,
+    "screensaver": 150
   },
-  "plugins": [
-    {
-      "id": "caulotte.lock"
-    }
-  ],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "caulotte.lock"
-  ]
+  "plugins": [],
+  "version": 1
 }

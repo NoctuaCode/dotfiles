@@ -8,11 +8,19 @@
 [[ -f /usr/share/omarchy-zsh/shell/all ]] && source /usr/share/omarchy-zsh/shell/all
 
 # Add your own customizations below
-#
+
 # Make an alias for invoking commands you use constantly
 # alias p='python'
 # alias cx="claude --permission-mode=plan --allow-dangerously-skip-permissions"
 alias zed='zeditor'
+alias k='kubectl'
+alias kg='kubectl get'
+alias kd='kubectl describe'
+alias kl='kubectl logs'
+alias ks='kubens'
+alias kx='kubectx'
+alias krew='kubectl-krew'
+alias h='helm'
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
@@ -24,3 +32,6 @@ if [ -f '{{HOME}}/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '{{HOME}}/D
 
 # The next line enables shell command completion for gcloud.
 if [ -f '{{HOME}}/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '{{HOME}}/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+
+export SSH_AUTH_SOCK={{HOME}}/.ssh/proton-pass-ssh-agent.sock
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"

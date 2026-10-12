@@ -30,14 +30,17 @@
 [user]
 	name = Chris Aulotte
 	email = noctuaapps@gmail.com
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIR48fEuegCtaCcL7ycSnQ7i55hJRycdVFXWYZhTSFa
+	signingkey = {{HOME}}/.ssh/proton-pass-signing.pub
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	program = /opt/1Password/op-ssh-sign
+	allowedSignersFile = {{HOME}}/.config/git/allowed_signers
 [credential "https://github.com"]
 	helper = 
 	helper = !{{HOME}}/.local/share/mise/installs/gh/2.100.0/gh_2.100.0_linux_amd64/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !{{HOME}}/.local/share/mise/installs/gh/2.100.0/gh_2.100.0_linux_amd64/bin/gh auth git-credential
+
+[includeIf "gitdir:{{HOME}}/Work/isi/"]
+	path = {{HOME}}/.config/git/isi.config

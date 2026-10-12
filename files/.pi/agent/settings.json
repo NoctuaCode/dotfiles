@@ -1,6 +1,13 @@
 {
   "theme": "omarchy-system",
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "1.1.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5"
+  "defaultModel": "gpt-5.5",
+  "packages": [],
+  "extensions": [
+    "-builtin:mcp",
+    "-builtin:llama.cpp",
+    "-builtin:codemode",
+    "-builtin:tool-search"
+  ]
 }

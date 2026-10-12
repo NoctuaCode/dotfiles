@@ -56,6 +56,39 @@
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/org/")
+(setq org-agenda-files
+      '("~/org/tasks.org"
+        "~/org/projects.org"
+        "~/org/inbox.org"))
+
+;; Doom uses this while initializing Aspell's personal dictionary.  Set a
+;; concrete default before Flyspell starts; select French per buffer with
+;; `M-x caulotte/select-ispell-dictionary`.
+(setq ispell-dictionary "en")
+
+(defun caulotte/select-ispell-dictionary (dictionary)
+  "Use DICTIONARY for spell checking in the current buffer."
+  (interactive
+   (list (completing-read "Spell-check dictionary: " '("en" "fr") nil t)))
+  (ispell-change-dictionary dictionary)
+  (message "Spell-check dictionary: %s" dictionary))
+
+(defun caulotte/org-select-ispell-dictionary-from-language ()
+  "Apply an Org file's `#+LANGUAGE` setting to its spell checker."
+  (save-excursion
+    (goto-char (point-min))
+    (when (re-search-forward
+           "^[ \t]*#\\+LANGUAGE:[ \t]*\\([[:alpha:]]+\\)" nil t)
+      (let ((dictionary (downcase (match-string-no-properties 1))))
+        (when (member dictionary '("en" "fr"))
+          (ispell-change-dictionary dictionary))))))
+
+(add-hook 'org-mode-hook #'caulotte/org-select-ispell-dictionary-from-language)
+
+;; Align Org headline tags whenever the buffer is saved.
+(add-hook 'org-mode-hook
+          (lambda ()
+            (add-hook 'before-save-hook #'org-align-all-tags nil t)))
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
@@ -88,3 +121,11 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+(setq org-todo-keywords
+      '((sequence
+         "TODO(t)"
+         "NEXT(n)"
+         "WAIT(w@/!)"
+         "|"
+         "DONE(d!)"
+         "CANCELLED(c@)")))

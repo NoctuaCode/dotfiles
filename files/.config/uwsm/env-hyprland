@@ -1,11 +1,15 @@
-# Keep Hyprland on the AMD iGPU so the NVIDIA dGPU can enter runtime suspend.
-# Resolve the stable PCI symlink first because AQ_DRM_DEVICES uses ':' as its
-# multi-device separator and cannot consume the PCI symlink directly.
+# Keep the AMD iGPU primary while exposing NVIDIA-wired display connectors.
+# Resolve stable PCI symlinks first because AQ_DRM_DEVICES uses ':' as its
+# multi-device separator and cannot consume PCI symlinks directly.
 amd_drm_card="$(readlink -f /dev/dri/by-path/pci-0000:65:00.0-card 2>/dev/null || true)"
+nvidia_drm_card="$(readlink -f /dev/dri/by-path/pci-0000:64:00.0-card 2>/dev/null || true)"
 
-case "$amd_drm_card" in
-  /dev/dri/card[0-9]*) export AQ_DRM_DEVICES="$amd_drm_card" ;;
-  *) unset AQ_DRM_DEVICES ;;
-esac
+if [ -c "$amd_drm_card" ] && [ -c "$nvidia_drm_card" ]; then
+  export AQ_DRM_DEVICES="$amd_drm_card:$nvidia_drm_card"
+elif [ -c "$amd_drm_card" ]; then
+  export AQ_DRM_DEVICES="$amd_drm_card"
+else
+  unset AQ_DRM_DEVICES
+fi
 
-unset amd_drm_card
+unset amd_drm_card nvidia_drm_card

@@ -66,6 +66,8 @@ o.bind("SUPER + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monito
 o.bind("SUPER + ALT + V", "Toggle window split", hl.dsp.layout("togglesplit"))
 o.bind("SUPER + R", "Next preset window width", hl.dsp.layout("colresize +conf"))
 o.bind("SUPER + ALT + R", "Previous preset window width", hl.dsp.layout("colresize -conf"))
+o.bind("SUPER + PERIOD", "Consume window into previous scrolling column", hl.dsp.layout("consume"))
+o.bind("SUPER + SHIFT + PERIOD", "Expel window into its own scrolling column", hl.dsp.layout("expel"))
 o.bind("SUPER + SHIFT + ALT + K", "Keybindings", "omarchy-menu-keybindings")
 o.bind("SUPER + ALT + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("SUPER + SHIFT + ALT + H", "Hardware menu", "omarchy-menu toggle hardware")
@@ -100,3 +102,7 @@ hl.unbind("SUPER + SHIFT + S") -- Google Maps
 hl.unbind("SUPER + SHIFT + R") -- Swap window to the right
 o.bind("SUPER + SHIFT + S", "Screenshot region", "omarchy-capture-screenshot")
 o.bind("SUPER + SHIFT + R", "Record region", "omarchy-capture-screenrecording")
+
+-- Proton Pass launcher; closest available replacement for 1Password Quick Access.
+o.bind("CTRL + SHIFT + SPACE", "Proton Pass", { launch = "proton-pass" })
+

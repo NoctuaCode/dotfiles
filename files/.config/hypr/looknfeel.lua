@@ -44,9 +44,10 @@ hl.config({
 -- https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/
 hl.config({
   scrolling = {
-    -- See only one column per screen instead of two.
-    column_width = 0.97,
-    -- Niri-style widths cycled by the bindings below.
-    explicit_column_widths = "0.333, 0.5, 0.667, 0.97",
+    -- New windows open at half width; an otherwise empty workspace fills the screen.
+    column_width = 0.5,
+    fullscreen_on_one_column = true,
+    -- Cycle only between half and near-full width.
+    explicit_column_widths = "0.5, 0.98",
   },
 })

@@ -57,7 +57,6 @@ paths = [
   ".config/wireplumber",
   ".config/xdg-terminals.list",
   ".config/zed",
-  ".config/autostart/com.onepassword.OnePassword.desktop",
 
   ".claude/hooks",
   ".claude/remote-settings.json",
@@ -75,6 +74,7 @@ paths = [
 
 # These become part of later snapshots if the user creates them.
 optional_paths = [
+  ".config/autostart/com.onepassword.OnePassword.desktop",
   ".config/omarchy/backgrounds",
   ".config/omarchy/themes",
 ]

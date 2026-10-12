@@ -1,11 +1,20 @@
-
 [Default Applications]
 text/html=chromium.desktop
 x-scheme-handler/http=chromium.desktop
 x-scheme-handler/https=chromium.desktop
 x-scheme-handler/about=chromium.desktop
 x-scheme-handler/unknown=chromium.desktop
-x-scheme-handler/mailto=omamail.desktop
+x-scheme-handler/mailto=userapp-Betterbird-3FQJV3.desktop
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
+x-scheme-handler/mailspring=Mailspring.desktop
+x-scheme-handler/mid=userapp-Betterbird-3FQJV3.desktop
+message/rfc822=userapp-Betterbird-3FQJV3.desktop
+x-scheme-handler/net.thunderbird=userapp-Betterbird-2SJJV3.desktop
+
+[Added Associations]
+x-scheme-handler/mailto=userapp-Betterbird-3FQJV3.desktop;
+x-scheme-handler/mid=userapp-Betterbird-3FQJV3.desktop;
+message/rfc822=userapp-Betterbird-3FQJV3.desktop;
+x-scheme-handler/net.thunderbird=userapp-Betterbird-2SJJV3.desktop;
