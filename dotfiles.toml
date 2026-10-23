@@ -68,7 +68,10 @@ paths = [
   ".codex/rules",
   ".omp/agent/config.yml",
   ".pi/agent/extensions",
+  ".pi/agent/npm/package.json",
+  ".pi/agent/npm/package-lock.json",
   ".pi/agent/settings.json",
+  ".pi/agent/skills",
   ".pi/agent/themes",
 ]
 

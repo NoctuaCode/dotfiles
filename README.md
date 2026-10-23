@@ -7,7 +7,7 @@ This repository stores an allowlisted, secret-checked snapshot of selected files
 - `dotfiles.py` — command-line tool for snapshotting, verifying, and restoring.
 - `dotfiles.toml` — manifest of allowed paths and excludes.
 - `files/` — saved dotfiles, stored relative to `$HOME`.
-- `state/` — optional runtime state such as `dconf` and Omarchy theme/font/background data.
+- `state/` — optional runtime state such as `dconf`, Omarchy theme/font/background data, and the asusctl configuration from `/etc/asusd`.
 
 ## Requirements
 
@@ -65,6 +65,13 @@ To also restore runtime state and activate integrations, use:
 ```
 
 `--activate` may load `state/dconf.ini`, set Omarchy theme/font/background, enable configured user services, and reload Hyprland when available.
+
+The asusctl configuration in `state/asusd/` lives in `/etc` and is not restored automatically. To restore it:
+
+```sh
+sudo install -m 644 state/asusd/*.ron /etc/asusd/
+sudo systemctl restart asusd
+```
 
 ### 4. Refresh the snapshot
 

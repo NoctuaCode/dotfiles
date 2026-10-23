@@ -1,0 +1,19 @@
+{
+  "name": "pi-extensions",
+  "private": true,
+  "dependencies": {
+    "@juicesharp/rpiv-ask-user-question": "^2.13.9",
+    "@juicesharp/rpiv-todo": "^2.13.9",
+    "pi-advisor-flow": "^0.14.1",
+    "pi-claude-bridge": "^0.9.3",
+    "pi-lens": "^4.4.4",
+    "pi-powerline-footer": "^0.20.2",
+    "pi-web-access": "^0.43.0"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "@google/genai@2.21.0": true,
+    "@ast-grep/cli@0.50.0": true,
+    "pi-advisor-flow@0.14.1": true
+  }
+}

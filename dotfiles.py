@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parent
 MANIFEST_PATH = REPO / "dotfiles.toml"
 FILES_DIR = REPO / "files"
 STATE_DIR = REPO / "state"
+ASUSD_DIR = Path("/etc/asusd")
 
 DENIED_DIRECTORY_NAMES = {
     ".gnupg",
@@ -292,6 +293,14 @@ def capture_state(destination: Path, home: Path) -> None:
             json.dumps(omarchy_state, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
+
+    # asusd keeps its system-wide configuration (profiles, fan curves, Aura) in
+    # /etc; restoring it needs root, so apply leaves it to the user.
+    asusd_configs = sorted(ASUSD_DIR.glob("*.ron")) if ASUSD_DIR.is_dir() else []
+    if asusd_configs:
+        (destination / "asusd").mkdir()
+        for config in asusd_configs:
+            shutil.copy2(config, destination / "asusd" / config.name)
 
 
 def replace_tree(staged: Path, destination: Path) -> None:

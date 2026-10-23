@@ -1,13 +1,18 @@
 {
-  "theme": "omarchy-system",
-  "lastChangelogVersion": "1.1.0",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
-  "packages": [],
+  "lastChangelogVersion": "1.3.0",
+  "deviceId": "0a312c8f-cf38-4647-b24e-fb84f697227b",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-opus-5-5",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-powerline-footer",
+    "npm:pi-lens",
+    "npm:pi-claude-bridge",
+    "npm:pi-advisor-flow"
+  ],
   "extensions": [
-    "-builtin:mcp",
-    "-builtin:llama.cpp",
-    "-builtin:codemode",
-    "-builtin:tool-search"
+    "+builtin:mcp"
   ]
 }
